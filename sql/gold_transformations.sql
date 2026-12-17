@@ -2,7 +2,7 @@
 -- DuckDB SQL that turns the Silver tables into business-ready Gold tables (a star schema + KPI tables).
 -- Star schema: Fact_Listings, Fact_Calendar and Fact_Reviews share Dim_Neighbourhood and Dim_Room_Type;
 -- Fact_Calendar and Fact_Reviews also share Dim_Date.
--- transformation/gold.py first makes the Silver Parquet files available as:
+-- transformation/gold.py first makes the Silver tables in DuckDB available as views:
 --   silver_listings, silver_calendar, silver_reviews, silver_neighbourhoods
 --
 -- Honest wording used everywhere:
