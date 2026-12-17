@@ -1,0 +1,20 @@
+# Secrets: never upload
+.env
+
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Data files made by the pipeline (they live in Azure, not in GitHub)
+output/*
+logs/*
+!output/.gitkeep
+!logs/.gitkeep
+
+# Editor files
+.vscode/
+
+# Local DuckDB database (Silver, quarantine and Gold): rebuilt by the pipeline, not uploaded
+warehouse/*.duckdb
+warehouse/*.wal
