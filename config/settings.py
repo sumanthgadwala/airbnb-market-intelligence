@@ -9,7 +9,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# The project folder (the folder that contains main.py)
+# The project folder: one level above this config/ folder
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Read the .env file and put its values into environment variables
@@ -22,7 +22,7 @@ CONTAINER_NAME = os.getenv("AZURE_CONTAINER_NAME", "airbnb-project")
 # Folders inside the Data Lake container: only the raw Bronze layer (and logs) lives in Azure
 LAKE_FOLDERS = [
     "bronze/inside_airbnb",
-    "bronze/openstreetmap",
+    "bronze/openstreetmap",   # kept free for a later extension (points of interest)
     "bronze/open_meteo",
     "logs",
 ]
@@ -43,5 +43,5 @@ WAREHOUSE_DIR = PROJECT_ROOT / "warehouse"
 WAREHOUSE_DIR.mkdir(exist_ok=True)
 DUCKDB_FILE = WAREHOUSE_DIR / "airbnb_warehouse.duckdb"
 
-# Gold tables exported as Parquet for Power BI (Power BI has no built-in DuckDB connector)
+# Backup copy of the Gold tables as Parquet files (Power BI reads the DuckDB file through the ODBC driver)
 POWERBI_EXPORT_DIR = OUTPUT_DIR / "powerbi_export"
