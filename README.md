@@ -53,6 +53,7 @@ airbnb-project/
 | `transformation/weather.py` | weather data: Bronze -> Silver + quarantine -> Gold |
 | `sql/gold_transformations.sql` | the DuckDB SQL that builds the Gold tables |
 | `WEATHER_API.md` | details of the weather API source |
+| `Airbnb_Berlin_Dashboard.pbix` | the Power BI dashboard (5 pages); open it with Power BI Desktop |
 | `warehouse/` | the local DuckDB database (made by the pipeline, not uploaded) |
 | `output/`, `logs/` | local files made by the pipeline (not uploaded) |
 | `.env.example` | template for your secret `.env` file |
@@ -96,7 +97,7 @@ Every step checks the reconciliation: rows downloaded = rows in Silver + rows in
 
 ## Power BI dashboard
 
-Power BI Desktop reads the Gold tables from the DuckDB file through the DuckDB ODBC driver (read-only):
+The dashboard file is `Airbnb_Berlin_Dashboard.pbix`. Power BI Desktop reads the Gold tables from the DuckDB file through the DuckDB ODBC driver (read-only):
 8 tables, 9 relationships and 9 DAX measures.
 
 | Page | What it shows |
